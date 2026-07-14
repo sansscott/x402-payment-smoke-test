@@ -1,0 +1,19 @@
+{
+  "name": "x402-payment-smoke-test",
+  "version": "1.0.0",
+  "description": "GitHub Action: verify your AI agent can make real x402 payments on every deploy",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@x402/core": "^2.18.0",
+    "@x402/evm": "^2.18.0",
+    "@x402/fetch": "^2.18.0",
+    "viem": "^2.55.1"
+  }
+}

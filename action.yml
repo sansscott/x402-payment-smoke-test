@@ -1,0 +1,49 @@
+name: "x402 Payment Smoke Test"
+description: "Verify your AI agent can make real x402 payments on every deploy. Pays the Sycamore Agent Payment Test endpoint and fails the build if any step of the payment flow breaks."
+author: "Sycamore"
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  private-key:
+    description: "Hex private key of a funded EVM wallet (USDC on Base). Store as a repo secret."
+    required: true
+  endpoint:
+    description: "x402 endpoint to test."
+    required: false
+    default: "https://test.sycamore-api.com/api/verify"
+  dry-run:
+    description: "If 'true', only fetch the free 402 challenge (no payment)."
+    required: false
+    default: "false"
+  receipt-email:
+    description: "Optional email for a signed receipt."
+    required: false
+    default: ""
+
+outputs:
+  receipt-id:
+    description: "Receipt ID of the verified payment."
+    value: ${{ steps.run.outputs.receipt-id }}
+  tx-hash:
+    description: "On-chain settlement transaction hash."
+    value: ${{ steps.run.outputs.tx-hash }}
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - id: run
+      shell: bash
+      env:
+        X402_PRIVATE_KEY: ${{ inputs.private-key }}
+        X402_ENDPOINT: ${{ inputs.endpoint }}
+        X402_DRY_RUN: ${{ inputs.dry-run }}
+        X402_RECEIPT_EMAIL: ${{ inputs.receipt-email }}
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm install --no-audit --no-fund --silent
+        node smoke-test.mjs
